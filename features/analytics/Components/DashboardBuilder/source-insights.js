@@ -13,10 +13,10 @@ export const SOURCE_VIEWS = [
   ["cpi-retention", "CPI vs retention"], ["cpi-roas", "CPI vs ROAS"],
   ["retention-roas", "Retention vs ROAS"], ["dumbbell", "D0 → D7 ROAS · Dumbbell"],
   ["slope", "D1 → D7 retention · Slope"], ["box", "Daily performance · Box plot"],
-  ["distribution", "Metric distribution"], ["calendar", "Performance calendar"],
-  ["correlation", "Metric correlations"], ["radar", "Source comparison · Radar"],
-  ["pareto", "Source contribution · Pareto"], ["waterfall", "Period change · Waterfall"],
-  ["target", "Source targets · Bullet chart"],
+  // ["distribution", "Metric distribution"], ["calendar", "Performance calendar"],
+  // ["correlation", "Metric correlations"], ["radar", "Source comparison · Radar"],
+  // ["pareto", "Source contribution · Pareto"], ["waterfall", "Period change · Waterfall"],
+  // ["target", "Source targets · Bullet chart"],
 ].map(([view, title]) => ({ type: `source-insight-${view}`, title, view, kind: "chart", engine: "source-insight" }));
 
 function read(row, field) {
