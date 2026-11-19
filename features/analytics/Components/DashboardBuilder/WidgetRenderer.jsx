@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import LineChart from "../Charts/LineChart";
 import { getReportDay } from "../Charts/chartDates";
 import D3Chart from "./D3Chart";
+import { buildReportChartData } from "./report-graph-data";
 import SourceInsight from "./SourceInsight";
 import {
   buildDailySeries,
@@ -285,6 +286,8 @@ export default function WidgetRenderer({
   const period = dateRange || days;
   const chartData = useMemo(() => {
     if (widget?.kind !== "chart" || widget.engine === "source-insight") return [];
+    if (widget.type === "report-graph")
+      return buildReportChartData(rows, widget, period);
     if (widget.metric === "source-efficiency")
       return buildSourceEfficiency(rows, period);
     if (widget.metric === "source-total-spend")
@@ -316,7 +319,11 @@ export default function WidgetRenderer({
   }
   if (!chartData.length) {
     return (
-      <p className={styles.widgetStatus}>No data available for this period.</p>
+      <p className={styles.widgetStatus}>
+        {widget.type === "report-graph" && ["pie", "donut", "treemap", "category-bar"].includes(widget.chartType)
+          ? "No positive metric values available for this period."
+          : "No data available for this period."}
+      </p>
     );
   }
 
@@ -328,6 +335,8 @@ export default function WidgetRenderer({
           chartType={widget.chartType}
           title={widget.title}
           goal={widget.goal}
+          xLabel={widget.type === "report-graph" ? widget.xField : undefined}
+          yLabel={widget.type === "report-graph" ? widget.fields.join(", ") : undefined}
         />
       ) : (
         <LineChart data={chartData} xAxisRange={{ start, end }} />

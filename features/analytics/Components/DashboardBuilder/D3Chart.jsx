@@ -167,7 +167,7 @@ function renderDonut(svg, data, title, chartType = "donut") {
       .attr("class", styles.d3GaugeCaption)
       .attr("text-anchor", "middle")
       .attr("y", 22)
-      .text("Total spend");
+      .text("Total");
   }
 
   const legend = svg.append("g").attr("transform", "translate(410,55)");
@@ -249,7 +249,7 @@ function renderTreemap(svg, data, title) {
     .text((item) => formatNumber(item.value));
 }
 
-function renderScatter(svg, data, title) {
+function renderScatter(svg, data, title, xLabel = "Spend", yLabel = "Installs") {
   const width = 720;
   const height = 330;
   const margin = { top: 30, right: 24, bottom: 52, left: 62 };
@@ -260,12 +260,12 @@ function renderScatter(svg, data, title) {
   if (!points.length) return;
   const x = d3
     .scaleLinear()
-    .domain([0, d3.max(points, (item) => Number(item.x)) || 1])
+    .domain([Math.min(0, d3.min(points, (item) => Number(item.x)) || 0), Math.max(0, d3.max(points, (item) => Number(item.x)) || 0) || 1])
     .nice()
     .range([margin.left, width - margin.right]);
   const y = d3
     .scaleLinear()
-    .domain([0, d3.max(points, (item) => Number(item.y)) || 1])
+    .domain([Math.min(0, d3.min(points, (item) => Number(item.y)) || 0), Math.max(0, d3.max(points, (item) => Number(item.y)) || 0) || 1])
     .nice()
     .range([height - margin.bottom, margin.top]);
   const color = d3.scaleOrdinal(
@@ -303,7 +303,7 @@ function renderScatter(svg, data, title) {
     .attr("x", (margin.left + width - margin.right) / 2)
     .attr("y", height - 5)
     .attr("text-anchor", "middle")
-    .text("Spend");
+    .text(xLabel);
   svg
     .append("text")
     .attr("class", styles.d3AxisTitle)
@@ -311,7 +311,7 @@ function renderScatter(svg, data, title) {
     .attr("x", -(margin.top + height - margin.bottom) / 2)
     .attr("y", 15)
     .attr("text-anchor", "middle")
-    .text("Installs");
+    .text(yLabel);
   svg
     .selectAll("circle")
     .data(points)
@@ -326,7 +326,7 @@ function renderScatter(svg, data, title) {
     .append("title")
     .text(
       (item) =>
-        `${item.category} · Spend ${formatNumber(item.x)} · Installs ${formatNumber(item.y)}`,
+        `${item.category}${item.date ? ` · ${d3.timeFormat("%b %d, %Y")(new Date(item.date))}` : ""} · ${xLabel}: ${formatNumber(item.x)} · ${yLabel}: ${formatNumber(item.y)}`,
     );
 }
 
@@ -864,6 +864,8 @@ export default function D3Chart({
   chartType = "line",
   title,
   goal = 100000,
+  xLabel,
+  yLabel,
 }) {
   const svgRef = useRef(null);
   const [gaugeGoal, setGaugeGoal] = useState(goal);
@@ -892,7 +894,7 @@ export default function D3Chart({
     } else if (chartType === "heatmap") {
       renderHeatmap(svg, rows, title);
     } else if (chartType === "scatter") {
-      renderScatter(svg, rows, title);
+      renderScatter(svg, rows, title, xLabel, yLabel);
     } else if (chartType === "category-bar") {
       renderCategoryBar(svg, rows, title);
     } else if (chartType === "histogram") {
@@ -900,7 +902,7 @@ export default function D3Chart({
     } else {
       renderCartesian(svg, rows, chartType, title);
     }
-  }, [data, chartType, title, gaugeGoal]);
+  }, [data, chartType, title, gaugeGoal, xLabel, yLabel]);
 
   return (
     <div

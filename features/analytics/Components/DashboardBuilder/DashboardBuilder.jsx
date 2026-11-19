@@ -14,6 +14,8 @@ import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import WidgetRenderer from "./WidgetRenderer";
 import { SOURCE_VIEWS } from "./source-insights";
 import WidgetPopup from "./WidgetPopup";
+import ReportGraphBuilder from "./ReportGraphBuilder";
+import { getReportRows, isReportGraph } from "./report-graph-data";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { getCachedOrFetch } from "../../api/axios";
@@ -301,8 +303,8 @@ const isValidSavedLayout = (saved) =>
     (widget) =>
       widget &&
       typeof widget.id === "string" &&
-      WIDGET_BY_TYPE[widget.type] &&
-      widget.kind === WIDGET_BY_TYPE[widget.type].kind,
+      ((WIDGET_BY_TYPE[widget.type] &&
+      widget.kind === WIDGET_BY_TYPE[widget.type].kind) || isReportGraph(widget)),
   ) &&
   saved.layout.every(
     (item) =>
@@ -416,8 +418,8 @@ export default function DashboardBuilder({ initialData = null }) {
     }
   }, [widgets, layout, loaded]);
 
-  const addWidget = (type) => {
-    const definition = WIDGET_BY_TYPE[type];
+  const addWidget = (type, customDefinition) => {
+    const definition = customDefinition || WIDGET_BY_TYPE[type];
     if (!definition) return;
     const id = crypto.randomUUID();
     setWidgets((current) => [...current, { id, ...definition }]);
@@ -596,6 +598,12 @@ export default function DashboardBuilder({ initialData = null }) {
             </label>
           </div>
         </div>
+        <ReportGraphBuilder
+          reportData={reportData}
+          dateRange={dateRange}
+          loading={dataLoading}
+          onAdd={(definition) => addWidget(definition.type, definition)}
+        />
         {storageError && (
           <p className={styles.notice} role="status">
             {storageError}
@@ -651,7 +659,7 @@ export default function DashboardBuilder({ initialData = null }) {
                   <div className={styles.widgetContent}>
                     <WidgetRenderer
                       widget={widget}
-                      rows={rows}
+                      rows={widget.type === "report-graph" ? getReportRows(reportData, widget.scope) : rows}
                       days={days}
                       dateRange={dateRange}
                       periodLabel={periodLabel}
@@ -681,7 +689,7 @@ export default function DashboardBuilder({ initialData = null }) {
       {selectedWidget && (
         <WidgetPopup
           widget={selectedWidget}
-          rows={rows}
+          rows={selectedWidget.type === "report-graph" ? getReportRows(reportData, selectedWidget.scope) : rows}
           days={days}
           dateRange={dateRange}
           periodLabel={periodLabel}

@@ -205,3 +205,67 @@ test("correlation handles missing pairs and constant metrics without fabricating
   assert.equal(SOURCE_VIEWS.length, 20);
   assert.equal(new Set(SOURCE_VIEWS.map((v) => v.type)).size, 20);
 });
+
+const { buildReportSeries, getReportFields, getReportRows, isReportGraph } = await import("../features/analytics/Components/DashboardBuilder/report-graph-data.js");
+
+test("report graph discovers numeric metrics without treating metadata or empty values as data", () => {
+  assert.deepEqual(getReportFields([{ Install_time: { value: "2026-11-06" }, game: "2248", id: 12, CPI: "1.25", Ret_D1: 0, empty: "", missing: null, flag: true }, { Ad_Rev: 8 }]), ["Ad_Rev", "CPI", "Ret_D1"]);
+});
+
+test("report graph respects source, date range, missing values and selected aggregation", () => {
+  const rows = [reportRow("2026-11-06", { CPI: 2 }), reportRow("2026-11-06", { CPI: "4" }), reportRow("2026-11-06", { CPI: null }), reportRow("2026-11-05", { CPI: 100 })];
+  const reports = { rows: [], games: { x2: rows } };
+  assert.equal(getReportRows(reports, "x2"), rows);
+  assert.deepEqual(getReportRows(reports, "overall"), []);
+  assert.deepEqual(getReportRows(reports, "missing"), []);
+  const period = { start: new Date(2026, 10, 6), end: new Date(2026, 10, 6) };
+  const average = buildReportSeries(rows, ["CPI", "missing"], period, "average");
+  assert.equal(average.length, 1);
+  assert.equal(average[0].value, 3);
+  assert.equal(average[0].category, "CPI");
+  assert.equal(buildReportSeries(rows, ["CPI"], period, "sum")[0].value, 6);
+  assert.ok(isReportGraph({ type: "report-graph", kind: "chart", scope: "x2", fields: ["CPI"], chartType: "line", aggregation: "average" }));
+  assert.equal(isReportGraph({ type: "report-graph", kind: "chart", fields: null }), false);
+});
+
+const { buildReportChartData, SUMMARY_CHART_TYPES } = await import("../features/analytics/Components/DashboardBuilder/report-graph-data.js");
+
+test("report summary charts aggregate period values without summing daily rates", () => {
+  const rows = [reportRow("2026-11-05", { CPI: 2 }), reportRow("2026-11-06", { CPI: 4 })];
+  const period = { start: new Date(2026, 10, 5), end: new Date(2026, 10, 6) };
+  for (const chartType of SUMMARY_CHART_TYPES) {
+    const widget = { type: "report-graph", kind: "chart", scope: "overall", fields: ["CPI"], chartType, aggregation: "average" };
+    assert.ok(isReportGraph(widget));
+    assert.deepEqual(buildReportChartData(rows, widget, period), [{ category: "CPI", value: 3 }]);
+    assert.deepEqual(buildReportChartData(rows, { ...widget, aggregation: "sum" }, period), [{ category: "CPI", value: 6 }]);
+  }
+  for (const chartType of ["stacked-bar", "stacked-area", "heatmap"]) {
+    assert.equal(buildReportChartData(rows, { fields: ["CPI"], chartType, aggregation: "average" }, period).length, 2);
+  }
+  assert.deepEqual(buildReportChartData(rows, { fields: ["missing"], chartType: "pie", aggregation: "sum" }, period), []);
+});
+
+test("scatter axes pair values from matching rows and preserve zeros and negative measurements", () => {
+  const rows = [
+    reportRow("2026-11-06", { cost: 0, revenue: -2 }),
+    reportRow("2026-11-06", { cost: 10, revenue: 6 }),
+    reportRow("2026-11-06", { cost: 100, revenue: null }),
+    reportRow("2026-11-06", { cost: null, revenue: 100 }),
+    reportRow("2026-11-05", { cost: 999, revenue: 999 }),
+  ];
+  const widget = { type: "report-graph", kind: "chart", scope: "overall", chartType: "scatter", xField: "cost", fields: ["revenue"], aggregation: "average" };
+  const period = { start: new Date(2026, 10, 6), end: new Date(2026, 10, 6) };
+  const [point] = buildReportChartData(rows, widget, period);
+  assert.equal(point.x, 5);
+  assert.equal(point.y, 2);
+  assert.equal(point.category, "revenue");
+  const [sum] = buildReportChartData(rows, { ...widget, aggregation: "sum" }, period);
+  assert.equal(sum.x, 10);
+  assert.equal(sum.y, 4);
+  assert.ok(isReportGraph(JSON.parse(JSON.stringify(widget))));
+  assert.equal(isReportGraph({ ...widget, xField: undefined }), false);
+  assert.deepEqual(buildReportChartData(rows, { ...widget, xField: "missing" }, period), []);
+  const [swapped] = buildReportChartData(rows, { ...widget, xField: "revenue", fields: ["cost"] }, period);
+  assert.equal(swapped.x, 2);
+  assert.equal(swapped.y, 5);
+});
