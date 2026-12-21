@@ -5,3 +5,8 @@
 [class$="-MuiTableCell-root"] {
   font-family: var(--app-font-family) !important;
 }
+
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
