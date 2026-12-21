@@ -8,7 +8,8 @@ export const SOURCE_METRICS = {
 export const SOURCE_VIEWS = [
   ["cpi-trend", "CPI trend"], ["roas-trend", "ROAS trend"],
   ["retention-trend", "Retention trend"], ["installs-trend", "Installs trend"],
-  ["ranking", "Source rankings"], ["share", "Daily source share · 100% stacked"],
+  ["ranking", "Source rankings"],
+  // ["share", "Daily source share · 100% stacked"],
   ["bubble", "Spend, ROAS & installs · Bubbles"],
   ["cpi-retention", "CPI vs retention"], ["cpi-roas", "CPI vs ROAS"],
   ["retention-roas", "Retention vs ROAS"], ["dumbbell", "D0 → D7 ROAS · Dumbbell"],

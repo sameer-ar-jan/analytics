@@ -625,7 +625,7 @@ function QuestionsTable(props) {
                           item?.month === "October"
                             ? CommaSeparated(
                                 replaceNaNWithZero(
-                                  Math?.round(item?.total_spend) +
+                                  Math?.round(item?.total_spend +
                                     (props?.spendAdjustment[
                                       item?.month?.slice(0, 3)
                                     ] !== undefined &&
@@ -637,16 +637,16 @@ function QuestionsTable(props) {
                                       ]?.actualcost -
                                         props?.spendAdjustment[
                                           item?.month?.slice(0, 3)
-                                        ]?.appsflyercost),
+                                        ]?.appsflyercost),0)
                                 ),
-                              )
+                            )
                             : props?.pageID === "overall" &&
                                 (props?.query === "AI" ||
                                   props?.query === "A") &&
                                 item?.month === "November"
                               ? CommaSeparated(
                                   replaceNaNWithZero(
-                                    Math?.round(item?.total_spend) +
+                                    Math?.round(item?.total_spend +
                                       (props?.spendAdjustment[
                                         item?.month?.slice(0, 3)
                                       ] !== undefined &&
@@ -658,7 +658,7 @@ function QuestionsTable(props) {
                                         ]?.actualcost -
                                           props?.spendAdjustment[
                                             item?.month?.slice(0, 3)
-                                          ]?.appsflyercost),
+                                          ]?.appsflyercost),0)
                                   ),
                                 )
                               : props?.pageID === "overall" &&
@@ -667,7 +667,7 @@ function QuestionsTable(props) {
                                   item?.month === "December"
                                 ? CommaSeparated(
                                     replaceNaNWithZero(
-                                      Math?.round(item?.total_spend) +
+                                      Math?.round(item?.total_spend +
                                         (props?.spendAdjustment[
                                           item?.month?.slice(0, 3)
                                         ] !== undefined &&
@@ -679,7 +679,7 @@ function QuestionsTable(props) {
                                           ]?.actualcost -
                                             props?.spendAdjustment[
                                               item?.month?.slice(0, 3)
-                                            ]?.appsflyercost),
+                                            ]?.appsflyercost),0)
                                     ),
                                   )
                                 : props?.pageID === "overall" &&
@@ -688,7 +688,7 @@ function QuestionsTable(props) {
                                     item?.month === "January"
                                   ? CommaSeparated(
                                       replaceNaNWithZero(
-                                        Math?.round(item?.total_spend) +
+                                        Math?.round(item?.total_spend +
                                           (props?.spendAdjustment[
                                             item?.month?.slice(0, 3)
                                           ] !== undefined &&
@@ -700,7 +700,7 @@ function QuestionsTable(props) {
                                             ]?.actualcost -
                                               props?.spendAdjustment[
                                                 item?.month?.slice(0, 3)
-                                              ]?.appsflyercost),
+                                              ]?.appsflyercost),0)
                                       ),
                                     )
                                   : props?.pageID === "overall" &&
@@ -709,7 +709,7 @@ function QuestionsTable(props) {
                                       item?.month === "February"
                                     ? CommaSeparated(
                                         replaceNaNWithZero(
-                                          Math?.round(item?.total_spend) +
+                                          Math?.round(item?.total_spend +
                                             (props?.spendAdjustment[
                                               item?.month?.slice(0, 3)
                                             ] !== undefined &&
@@ -721,7 +721,7 @@ function QuestionsTable(props) {
                                               ]?.actualcost -
                                                 props?.spendAdjustment[
                                                   item?.month?.slice(0, 3)
-                                                ]?.appsflyercost),
+                                                ]?.appsflyercost),0)
                                         ),
                                       )
                                     : props?.pageID === "overall" &&
@@ -730,7 +730,7 @@ function QuestionsTable(props) {
                                         item?.month === "March"
                                       ? CommaSeparated(
                                           replaceNaNWithZero(
-                                            Math?.round(item?.total_spend) +
+                                            Math?.round(item?.total_spend +
                                               (props?.spendAdjustment[
                                                 item?.month?.slice(0, 3)
                                               ] !== undefined &&
@@ -742,7 +742,7 @@ function QuestionsTable(props) {
                                                 ]?.actualcost -
                                                   props?.spendAdjustment[
                                                     item?.month?.slice(0, 3)
-                                                  ]?.appsflyercost),
+                                                  ]?.appsflyercost),0)
                                           ),
                                         )
                                       : props?.pageID === "overall" &&
@@ -751,7 +751,7 @@ function QuestionsTable(props) {
                                           item?.month === "April"
                                         ? CommaSeparated(
                                             replaceNaNWithZero(
-                                              Math?.round(item?.total_spend) +
+                                              Math?.round(item?.total_spend +
                                                 (props?.spendAdjustment[
                                                   item?.month?.slice(0, 3)
                                                 ] !== undefined &&
@@ -763,7 +763,7 @@ function QuestionsTable(props) {
                                                   ]?.actualcost -
                                                     props?.spendAdjustment[
                                                       item?.month?.slice(0, 3)
-                                                    ]?.appsflyercost),
+                                                    ]?.appsflyercost),0)
                                             ),
                                           )
                                         : props?.pageID === "overall" &&
@@ -772,7 +772,7 @@ function QuestionsTable(props) {
                                             item?.month === "May"
                                           ? CommaSeparated(
                                               replaceNaNWithZero(
-                                                Math?.round(item?.total_spend) +
+                                                Math?.round(item?.total_spend +
                                                   (props?.spendAdjustment[
                                                     item?.month?.slice(0, 3)
                                                   ] !== undefined &&
@@ -784,7 +784,7 @@ function QuestionsTable(props) {
                                                     ]?.actualcost -
                                                       props?.spendAdjustment[
                                                         item?.month?.slice(0, 3)
-                                                      ]?.appsflyercost),
+                                                      ]?.appsflyercost),0)
                                               ),
                                             )
                                           : props?.pageID === "overall" &&
@@ -794,8 +794,7 @@ function QuestionsTable(props) {
                                             ? CommaSeparated(
                                                 replaceNaNWithZero(
                                                   Math?.round(
-                                                    item?.total_spend,
-                                                  ) +
+                                                    item?.total_spend +
                                                     (props?.spendAdjustment[
                                                       item?.month?.slice(0, 3)
                                                     ] !== undefined &&
@@ -810,7 +809,7 @@ function QuestionsTable(props) {
                                                             0,
                                                             3,
                                                           )
-                                                        ]?.appsflyercost),
+                                                        ]?.appsflyercost),0)
                                                 ),
                                               )
                                             : props?.pageID === "overall" &&
@@ -820,8 +819,8 @@ function QuestionsTable(props) {
                                               ? CommaSeparated(
                                                   replaceNaNWithZero(
                                                     Math?.round(
-                                                      item?.total_spend,
-                                                    ) +
+                                                      item?.total_spend+
+                                                     +
                                                       (props?.spendAdjustment[
                                                         item?.month?.slice(0, 3)
                                                       ] !== undefined &&
@@ -843,7 +842,7 @@ function QuestionsTable(props) {
                                                               0,
                                                               3,
                                                             )
-                                                          ]?.appsflyercost),
+                                                          ]?.appsflyercost),0)
                                                   ),
                                                 )
                                               : props?.pageID === "overall" &&
@@ -853,8 +852,8 @@ function QuestionsTable(props) {
                                                 ? CommaSeparated(
                                                     replaceNaNWithZero(
                                                       Math?.round(
-                                                        item?.total_spend,
-                                                      ) +
+                                                        item?.total_spend
+                                                       +
                                                         (props?.spendAdjustment[
                                                           item?.month?.slice(
                                                             0,
@@ -881,7 +880,7 @@ function QuestionsTable(props) {
                                                                 0,
                                                                 3,
                                                               )
-                                                            ]?.appsflyercost),
+                                                            ]?.appsflyercost),0)
                                                     ),
                                                   )
                                                 : props?.pageID === "overall" &&
@@ -891,8 +890,8 @@ function QuestionsTable(props) {
                                                   ? CommaSeparated(
                                                       replaceNaNWithZero(
                                                         Math?.round(
-                                                          item?.total_spend,
-                                                        ) +
+                                                          item?.total_spend
+                                                         +
                                                           (props
                                                             ?.spendAdjustment[
                                                             item?.month?.slice(
@@ -920,7 +919,7 @@ function QuestionsTable(props) {
                                                                   0,
                                                                   3,
                                                                 )
-                                                              ]?.appsflyercost),
+                                                              ]?.appsflyercost),0)
                                                       ),
                                                     )
                                                   : CommaSeparated(
@@ -2775,7 +2774,7 @@ function QuestionsTable(props) {
                           item?.month === "October"
                             ? CommaSeparated(
                                 replaceNaNWithZero(
-                                  Math?.round(item?.total_spend) +
+                                  Math?.round(item?.total_spend +
                                     (props?.spendAdjustment[
                                       item?.month?.slice(0, 3)
                                     ] !== undefined &&
@@ -2787,7 +2786,7 @@ function QuestionsTable(props) {
                                       ]?.actualcost -
                                         props?.spendAdjustment[
                                           item?.month?.slice(0, 3)
-                                        ]?.appsflyercost),
+                                        ]?.appsflyercost),0)
                                 ),
                               )
                             : props?.pageID === "overall" &&
@@ -2796,7 +2795,7 @@ function QuestionsTable(props) {
                                 item?.month === "November"
                               ? CommaSeparated(
                                   replaceNaNWithZero(
-                                    Math?.round(item?.total_spend) +
+                                    Math?.round(item?.total_spend +
                                       (props?.spendAdjustment[
                                         item?.month?.slice(0, 3)
                                       ] !== undefined &&
@@ -2808,7 +2807,7 @@ function QuestionsTable(props) {
                                         ]?.actualcost -
                                           props?.spendAdjustment[
                                             item?.month?.slice(0, 3)
-                                          ]?.appsflyercost),
+                                          ]?.appsflyercost),0)
                                   ),
                                 )
                               : props?.pageID === "overall" &&
@@ -2817,7 +2816,7 @@ function QuestionsTable(props) {
                                   item?.month === "December"
                                 ? CommaSeparated(
                                     replaceNaNWithZero(
-                                      Math?.round(item?.total_spend) +
+                                      Math?.round(item?.total_spend +
                                         (props?.spendAdjustment[
                                           item?.month?.slice(0, 3)
                                         ] !== undefined &&
@@ -2829,7 +2828,7 @@ function QuestionsTable(props) {
                                           ]?.actualcost -
                                             props?.spendAdjustment[
                                               item?.month?.slice(0, 3)
-                                            ]?.appsflyercost),
+                                            ]?.appsflyercost),0)
                                     ),
                                   )
                                 : props?.pageID === "overall" &&
@@ -2838,7 +2837,7 @@ function QuestionsTable(props) {
                                     item?.month === "January"
                                   ? CommaSeparated(
                                       replaceNaNWithZero(
-                                        Math?.round(item?.total_spend) +
+                                        Math?.round(item?.total_spend +
                                           (props?.spendAdjustment[
                                             item?.month?.slice(0, 3)
                                           ] !== undefined &&
@@ -2850,7 +2849,7 @@ function QuestionsTable(props) {
                                             ]?.actualcost -
                                               props?.spendAdjustment[
                                                 item?.month?.slice(0, 3)
-                                              ]?.appsflyercost),
+                                              ]?.appsflyercost),0)
                                       ),
                                     )
                                   : props?.pageID === "overall" &&
@@ -2859,7 +2858,7 @@ function QuestionsTable(props) {
                                       item?.month === "February"
                                     ? CommaSeparated(
                                         replaceNaNWithZero(
-                                          Math?.round(item?.total_spend) +
+                                          Math?.round(item?.total_spend +
                                             (props?.spendAdjustment[
                                               item?.month?.slice(0, 3)
                                             ] !== undefined &&
@@ -2871,7 +2870,7 @@ function QuestionsTable(props) {
                                               ]?.actualcost -
                                                 props?.spendAdjustment[
                                                   item?.month?.slice(0, 3)
-                                                ]?.appsflyercost),
+                                                ]?.appsflyercost),0)
                                         ),
                                       )
                                     : props?.pageID === "overall" &&
@@ -2880,7 +2879,7 @@ function QuestionsTable(props) {
                                         item?.month === "March"
                                       ? CommaSeparated(
                                           replaceNaNWithZero(
-                                            Math?.round(item?.total_spend) +
+                                            Math?.round(item?.total_spend +
                                               (props?.spendAdjustment[
                                                 item?.month?.slice(0, 3)
                                               ] !== undefined &&
@@ -2892,7 +2891,7 @@ function QuestionsTable(props) {
                                                 ]?.actualcost -
                                                   props?.spendAdjustment[
                                                     item?.month?.slice(0, 3)
-                                                  ]?.appsflyercost),
+                                                  ]?.appsflyercost),0)
                                           ),
                                         )
                                       : props?.pageID === "overall" &&
@@ -2901,7 +2900,7 @@ function QuestionsTable(props) {
                                           item?.month === "April"
                                         ? CommaSeparated(
                                             replaceNaNWithZero(
-                                              Math?.round(item?.total_spend) +
+                                              Math?.round(item?.total_spend +
                                                 (props?.spendAdjustment[
                                                   item?.month?.slice(0, 3)
                                                 ] !== undefined &&
@@ -2913,7 +2912,7 @@ function QuestionsTable(props) {
                                                   ]?.actualcost -
                                                     props?.spendAdjustment[
                                                       item?.month?.slice(0, 3)
-                                                    ]?.appsflyercost),
+                                                    ]?.appsflyercost),0)
                                             ),
                                           )
                                         : props?.pageID === "overall" &&
@@ -2922,7 +2921,7 @@ function QuestionsTable(props) {
                                             item?.month === "May"
                                           ? CommaSeparated(
                                               replaceNaNWithZero(
-                                                Math?.round(item?.total_spend) +
+                                                Math?.round(item?.total_spend +
                                                   (props?.spendAdjustment[
                                                     item?.month?.slice(0, 3)
                                                   ] !== undefined &&
@@ -2934,7 +2933,7 @@ function QuestionsTable(props) {
                                                     ]?.actualcost -
                                                       props?.spendAdjustment[
                                                         item?.month?.slice(0, 3)
-                                                      ]?.appsflyercost),
+                                                      ]?.appsflyercost),0)
                                               ),
                                             )
                                           : props?.pageID === "overall" &&
@@ -2944,8 +2943,8 @@ function QuestionsTable(props) {
                                             ? CommaSeparated(
                                                 replaceNaNWithZero(
                                                   Math?.round(
-                                                    item?.total_spend,
-                                                  ) +
+                                                    item?.total_spend
+                                                   +
                                                     (props?.spendAdjustment[
                                                       item?.month?.slice(0, 3)
                                                     ] !== undefined &&
@@ -2960,7 +2959,7 @@ function QuestionsTable(props) {
                                                             0,
                                                             3,
                                                           )
-                                                        ]?.appsflyercost),
+                                                        ]?.appsflyercost),0)
                                                 ),
                                               )
                                             : props?.pageID === "overall" &&
@@ -2970,8 +2969,8 @@ function QuestionsTable(props) {
                                               ? CommaSeparated(
                                                   replaceNaNWithZero(
                                                     Math?.round(
-                                                      item?.total_spend,
-                                                    ) +
+                                                      item?.total_spend
+                                                     +
                                                       (props?.spendAdjustment[
                                                         item?.month?.slice(0, 3)
                                                       ] !== undefined &&
@@ -2993,7 +2992,7 @@ function QuestionsTable(props) {
                                                               0,
                                                               3,
                                                             )
-                                                          ]?.appsflyercost),
+                                                          ]?.appsflyercost),0)
                                                   ),
                                                 )
                                               : props?.pageID === "overall" &&
@@ -3003,8 +3002,8 @@ function QuestionsTable(props) {
                                                 ? CommaSeparated(
                                                     replaceNaNWithZero(
                                                       Math?.round(
-                                                        item?.total_spend,
-                                                      ) +
+                                                        item?.total_spend
+                                                      +
                                                         (props?.spendAdjustment[
                                                           item?.month?.slice(
                                                             0,
@@ -3031,7 +3030,7 @@ function QuestionsTable(props) {
                                                                 0,
                                                                 3,
                                                               )
-                                                            ]?.appsflyercost),
+                                                            ]?.appsflyercost),0)
                                                     ),
                                                   )
                                                 : props?.pageID === "overall" &&
@@ -3041,8 +3040,8 @@ function QuestionsTable(props) {
                                                   ? CommaSeparated(
                                                       replaceNaNWithZero(
                                                         Math?.round(
-                                                          item?.total_spend,
-                                                        ) +
+                                                          item?.total_spend
+                                                        +
                                                           (props
                                                             ?.spendAdjustment[
                                                             item?.month?.slice(
@@ -3070,7 +3069,7 @@ function QuestionsTable(props) {
                                                                   0,
                                                                   3,
                                                                 )
-                                                              ]?.appsflyercost),
+                                                              ]?.appsflyercost),0)
                                                       ),
                                                     )
                                                   : CommaSeparated(
